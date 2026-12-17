@@ -1,0 +1,377 @@
+/*
+==============================================================================
+ BRAVO LIGHT MAP  -  BUSINESS JETS AND AIRLINERS (MSFS 2020)
+==============================================================================
+
+ APPLIES TO (MSFS 2020 default aircraft)
+   Cessna Citation Longitude, Boeing 787-10, Boeing 747-8 Intercontinental
+
+ WHY A SEPARATE FILE
+   - Engines 1-2 monitored for oil; fire and anti-ice cover engines 1-4 (747).
+   - Citation CJ4 and A320neo have their own files.
+   - APU LED shows APU running; hydraulics and spoilers are used.
+   - Anti-ice LED shows engine or wing anti-ice (probe heat is automatic).
+   - Fuel quantities differ hugely between these aircraft: set LOW FUEL
+     to roughly 10 % of ONE wing's capacity for the aircraft you fly.
+   - These aircraft partly use their own internal logic. Most AP modes
+     work, but managed/LNAV/VNAV modes may not light every LED.
+
+LED : BRAVO LABEL        : FUNCTION IN THIS GROUP
+----+--------------------+------------------------------------------------
+0   : HDG                : autopilot heading lock
+1   : NAV                : autopilot nav1 lock
+2   : APR                : autopilot approach hold or autopilot glideslope
+    :                    :   hold
+3   : REV                : autopilot backcourse hold
+4   : ALT                : autopilot altitude lock
+5   : VS                 : autopilot vertical hold
+6   : IAS                : autopilot flight level change or autopilot airspeed
+    :                    :   hold
+7   : AUTO PILOT         : autopilot master
+8   : GEAR L (green)     : gear left position = 100 %
+9   : GEAR L (red)       : gear left position > 0 % and gear left position
+    :                    :   < 100 %
+10  : GEAR C (green)     : gear center position = 100 %
+11  : GEAR C (red)       : gear center position > 0 % and gear center position
+    :                    :   < 100 %
+12  : GEAR R (green)     : gear right position = 100 %
+13  : GEAR R (red)       : gear right position > 0 % and gear right position
+    :                    :   < 100 %
+14  : MASTER WARNING     : eng on fire:1 or eng on fire:2 or general eng oil
+    :                    :   pressure:1 < 2160 psf or general eng oil
+    :                    :   pressure:2 < 2160 psf
+15  : ENGINE FIRE        : eng on fire:1 or eng on fire:2 or eng on fire:3 or
+    :                    :   eng on fire:4
+16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 2160 psf or general
+    :                    :   eng oil pressure:2 < 2160 psf
+17  : LOW FUEL PRESSURE  : fuel left quantity < 200 gallons or fuel right
+    :                    :   quantity < 200 gallons
+18  : ANTI ICE           : general eng anti ice position:1 or general eng anti
+    :                    :   ice position:2 or general eng anti ice position:3
+    :                    :   or general eng anti ice position:4 or structural
+    :                    :   deice switch
+19  : STARTER ENGAGED    : general eng starter:1 or general eng starter:2
+20  : APU                : apu pct rpm > 95 %
+21  : MASTER CAUTION     : fuel left quantity < 200 gallons or fuel right
+    :                    :   quantity < 200 gallons or hydraulic pressure:1
+    :                    :   < 1500 psi or electrical main bus voltage
+    :                    :   < 24.5 volts
+22  : VACUUM             : spoilers armed
+23  : LOW HYD PRESSURE   : hydraulic pressure:1 < 1500 psi
+24  : AUX FUEL PUMP      : autopilot throttle arm
+25  : PARKING BRAKE      : brake parking position
+26  : LOW VOLTS          : electrical main bus voltage < 24.5 volts and
+    :                    :   electrical main bus voltage > 1 volts
+27  : DOOR               : exit open:0 > 0 % or exit open:1 > 0 %
+----+--------------------+------------------------------------------------
+
+ GENERAL NOTES
+   - Thresholds marked (POH) are starting points: check the aircraft's POH.
+   - Cold and dark (engines off), warning/caution LEDs are lit. That is
+     expected; they go out after engine start.
+   - Add-on aircraft may not update every SimVar. Test each LED in the sim.
+   - Triggers never mix "&" and "|" in one line (precedence not confirmed).
+==============================================================================
+*/
+
+{
+  "description": "BRAVO configuration - business jets and airliners",
+  "version": "2.1",
+  "author": "LittleMickey (modified per aircraft group)",
+  "simVars": [
+    {
+      "label": "HDG",
+      "datum": "AUTOPILOT HEADING LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "NAV",
+      "datum": "AUTOPILOT NAV1 LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "APR",
+      "datum": "AUTOPILOT APPROACH HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "GS_HOLD",
+      "datum": "AUTOPILOT GLIDESLOPE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "REV",
+      "datum": "AUTOPILOT BACKCOURSE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "ALT",
+      "datum": "AUTOPILOT ALTITUDE LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "V_HOLD",
+      "datum": "AUTOPILOT VERTICAL HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "FL_LEV",
+      "datum": "AUTOPILOT FLIGHT LEVEL CHANGE",
+      "units": "bool"
+    },
+    {
+      "label": "IAS_HOLD",
+      "datum": "AUTOPILOT AIRSPEED HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "AP_MASTER",
+      "datum": "AUTOPILOT MASTER",
+      "units": "bool"
+    },
+    {
+      "label": "AT_ARM",
+      "datum": "AUTOPILOT THROTTLE ARM",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_L",
+      "datum": "GEAR LEFT POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "GEAR_C",
+      "datum": "GEAR CENTER POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "GEAR_R",
+      "datum": "GEAR RIGHT POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "ENG1_FIRE",
+      "datum": "ENG ON FIRE:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG2_FIRE",
+      "datum": "ENG ON FIRE:2",
+      "units": "bool"
+    },
+    {
+      "label": "ENG3_FIRE",
+      "datum": "ENG ON FIRE:3",
+      "units": "bool"
+    },
+    {
+      "label": "ENG4_FIRE",
+      "datum": "ENG ON FIRE:4",
+      "units": "bool"
+    },
+    {
+      "label": "ENG1_OIL_PS",
+      "datum": "GENERAL ENG OIL PRESSURE:1",
+      "units": "psf"
+    },
+    {
+      "label": "ENG2_OIL_PS",
+      "datum": "GENERAL ENG OIL PRESSURE:2",
+      "units": "psf"
+    },
+    {
+      "label": "FUEL_L",
+      "datum": "FUEL LEFT QUANTITY",
+      "units": "gallons"
+    },
+    {
+      "label": "FUEL_R",
+      "datum": "FUEL RIGHT QUANTITY",
+      "units": "gallons"
+    },
+    {
+      "label": "ENG1_AI",
+      "datum": "GENERAL ENG ANTI ICE POSITION:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG2_AI",
+      "datum": "GENERAL ENG ANTI ICE POSITION:2",
+      "units": "bool"
+    },
+    {
+      "label": "ENG3_AI",
+      "datum": "GENERAL ENG ANTI ICE POSITION:3",
+      "units": "bool"
+    },
+    {
+      "label": "ENG4_AI",
+      "datum": "GENERAL ENG ANTI ICE POSITION:4",
+      "units": "bool"
+    },
+    {
+      "label": "WING_AI",
+      "datum": "STRUCTURAL DEICE SWITCH",
+      "units": "bool"
+    },
+    {
+      "label": "ENG1_START",
+      "datum": "GENERAL ENG STARTER:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG2_START",
+      "datum": "GENERAL ENG STARTER:2",
+      "units": "bool"
+    },
+    {
+      "label": "APU_RPM",
+      "datum": "APU PCT RPM",
+      "units": "percent over 100"
+    },
+    {
+      "label": "HYD_PS",
+      "datum": "HYDRAULIC PRESSURE:1",
+      "units": "psi"
+    },
+    {
+      "label": "SPOILER_ARM",
+      "datum": "SPOILERS ARMED",
+      "units": "bool"
+    },
+    {
+      "label": "VOLTS",
+      "datum": "ELECTRICAL MAIN BUS VOLTAGE",
+      "units": "volts"
+    },
+    {
+      "label": "PARK_BREAK",
+      "datum": "BRAKE PARKING POSITION",
+      "units": "bool"
+    },
+    {
+      "label": "DOOR_1",
+      "datum": "EXIT OPEN:0",
+      "units": "percent"
+    },
+    {
+      "label": "DOOR_2",
+      "datum": "EXIT OPEN:1",
+      "units": "percent"
+    }
+  ],
+  "LEDs": [
+    {
+      "LED": 0,
+      "trigger": "HDG = 1"
+    },
+    {
+      "LED": 1,
+      "trigger": "NAV = 1"
+    },
+    {
+      "LED": 2,
+      "trigger": "APR = 1 | GS_HOLD = 1"
+    },
+    {
+      "LED": 3,
+      "trigger": "REV = 1"
+    },
+    {
+      "LED": 4,
+      "trigger": "ALT = 1"
+    },
+    {
+      "LED": 5,
+      "trigger": "V_HOLD = 1"
+    },
+    {
+      "LED": 6,
+      "trigger": "FL_LEV = 1 | IAS_HOLD = 1"
+    },
+    {
+      "LED": 7,
+      "trigger": "AP_MASTER = 1"
+    },
+    {
+      "LED": 8,
+      "trigger": "GEAR_L = 1"
+    },
+    {
+      "LED": 9,
+      "trigger": "GEAR_L > 0 & GEAR_L < 1"
+    },
+    {
+      "LED": 10,
+      "trigger": "GEAR_C = 1"
+    },
+    {
+      "LED": 11,
+      "trigger": "GEAR_C > 0 & GEAR_C < 1"
+    },
+    {
+      "LED": 12,
+      "trigger": "GEAR_R = 1"
+    },
+    {
+      "LED": 13,
+      "trigger": "GEAR_R > 0 & GEAR_R < 1"
+    },
+    {
+      "LED": 14,
+      "trigger": "ENG1_FIRE = 1 | ENG2_FIRE = 1 | ENG1_OIL_PS < 2160 | ENG2_OIL_PS < 2160"
+    },
+    {
+      "LED": 15,
+      "trigger": "ENG1_FIRE = 1 | ENG2_FIRE = 1 | ENG3_FIRE = 1 | ENG4_FIRE = 1"
+    },
+    {
+      "LED": 16,
+      "trigger": "ENG1_OIL_PS < 2160 | ENG2_OIL_PS < 2160"
+    },
+    {
+      "LED": 17,
+      "trigger": "FUEL_L < 200 | FUEL_R < 200"
+    },
+    {
+      "LED": 18,
+      "trigger": "ENG1_AI = 1 | ENG2_AI = 1 | ENG3_AI = 1 | ENG4_AI = 1 | WING_AI = 1"
+    },
+    {
+      "LED": 19,
+      "trigger": "ENG1_START = 1 | ENG2_START = 1"
+    },
+    {
+      "LED": 20,
+      "trigger": "APU_RPM > 0.95"
+    },
+    {
+      "LED": 21,
+      "trigger": "FUEL_L < 200 | FUEL_R < 200 | HYD_PS < 1500 | VOLTS < 24.5"
+    },
+    {
+      "LED": 22,
+      "trigger": "SPOILER_ARM = 1"
+    },
+    {
+      "LED": 23,
+      "trigger": "HYD_PS < 1500"
+    },
+    {
+      "LED": 24,
+      "trigger": "AT_ARM = 1"
+    },
+    {
+      "LED": 25,
+      "trigger": "PARK_BREAK = 1"
+    },
+    {
+      "LED": 26,
+      "trigger": "VOLTS < 24.5 & VOLTS > 1"
+    },
+    {
+      "LED": 27,
+      "trigger": "DOOR_1 > 0 | DOOR_2 > 0"
+    }
+  ]
+}

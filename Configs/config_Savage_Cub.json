@@ -1,0 +1,301 @@
+/*
+==============================================================================
+ BRAVO LIGHT MAP  -  ZLIN SAVAGE CUB (MSFS 2020)
+==============================================================================
+
+ APPLIES TO (MSFS 2020 default aircraft)
+   Savage Cub
+
+ WHY A SEPARATE FILE
+   - 12 V system, oil limit 2 bar (cockpit.cfg).
+
+LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
+----+--------------------+------------------------------------------------
+0-7 : AUTOPILOT          : AP modes (APR also on glideslope, IAS = FLC/speed)
+8-13: GEAR               : fixed gear: greens on, reds never on
+14  : MASTER WARNING     : engine fire / low oil pressure / stall
+15  : ENGINE FIRE        : engine fire
+16  : LOW OIL PRESSURE   : oil pressure < 2 bar (29 psi)
+17  : LOW FUEL PRESSURE  : LOW FUEL - total fuel < 5 gal
+18  : ANTI ICE           : pitot heat ON
+19  : STARTER ENGAGED    : starter engaged
+20  : APU                : ALTERNATOR OFF (battery on, alternator off)
+21  : MASTER CAUTION     : low fuel (total fuel < 5 gal) / alternator off
+22  : VACUUM             : suction < 3.5 inHg (dark if no vacuum system)
+23  : LOW HYD PRESSURE   : STALL WARNING
+24  : AUX FUEL PUMP      : electric fuel pump ON
+25  : PARKING BRAKE      : parking brake set
+26  : LOW VOLTS          : main bus 1 < 13 V (dark when battery off)
+27  : DOOR               : canopy / door open
+----+--------------------+------------------------------------------------
+
+ GENERAL NOTES
+   - Limits come from the aircraft's own panel files (collected by the
+     Better Bravo Lights project, 2024). Check each LED in Live variables.
+   - Cold and dark (engines off), warning/caution LEDs are lit. That is
+     expected; they go out after engine start.
+   - Triggers never mix "&" and "|" in one line (precedence not confirmed).
+==============================================================================
+*/
+
+{
+  "description": "BRAVO configuration - Zlin Savage Cub",
+  "version": "2.0",
+  "author": "LittleMickey (modified per aircraft)",
+  "simVars": [
+    {
+      "label": "HDG",
+      "datum": "AUTOPILOT HEADING LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "NAV",
+      "datum": "AUTOPILOT NAV1 LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "APR",
+      "datum": "AUTOPILOT APPROACH HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "GS_HOLD",
+      "datum": "AUTOPILOT GLIDESLOPE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "REV",
+      "datum": "AUTOPILOT BACKCOURSE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "ALT",
+      "datum": "AUTOPILOT ALTITUDE LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "V_HOLD",
+      "datum": "AUTOPILOT VERTICAL HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "FL_LEV",
+      "datum": "AUTOPILOT FLIGHT LEVEL CHANGE",
+      "units": "bool"
+    },
+    {
+      "label": "IAS_HOLD",
+      "datum": "AUTOPILOT AIRSPEED HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "AP_MASTER",
+      "datum": "AUTOPILOT MASTER",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_L",
+      "datum": "GEAR LEFT POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "GEAR_C",
+      "datum": "GEAR CENTER POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "GEAR_R",
+      "datum": "GEAR RIGHT POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "ENG_FIRE",
+      "datum": "ENG ON FIRE:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG_OIL_PS",
+      "datum": "GENERAL ENG OIL PRESSURE:1",
+      "units": "psf"
+    },
+    {
+      "label": "FUEL_TOT",
+      "datum": "FUEL TOTAL QUANTITY",
+      "units": "gallons"
+    },
+    {
+      "label": "FUEL_PUMP",
+      "datum": "GENERAL ENG FUEL PUMP ON:1",
+      "units": "bool"
+    },
+    {
+      "label": "PITOT_HEAT",
+      "datum": "PITOT HEAT",
+      "units": "bool"
+    },
+    {
+      "label": "ENG_START",
+      "datum": "GENERAL ENG STARTER:1",
+      "units": "bool"
+    },
+    {
+      "label": "BATT",
+      "datum": "ELECTRICAL MASTER BATTERY",
+      "units": "bool"
+    },
+    {
+      "label": "ALTERNATOR",
+      "datum": "GENERAL ENG MASTER ALTERNATOR:1",
+      "units": "bool"
+    },
+    {
+      "label": "VOLTS",
+      "datum": "ELECTRICAL MAIN BUS VOLTAGE:1",
+      "units": "volts"
+    },
+    {
+      "label": "SUCTION",
+      "datum": "SUCTION PRESSURE",
+      "units": "inhg"
+    },
+    {
+      "label": "STALL",
+      "datum": "STALL WARNING",
+      "units": "bool"
+    },
+    {
+      "label": "PARK_BREAK",
+      "datum": "BRAKE PARKING POSITION",
+      "units": "bool"
+    },
+    {
+      "label": "CANOPY",
+      "datum": "CANOPY OPEN",
+      "units": "percent"
+    },
+    {
+      "label": "DOOR_1",
+      "datum": "EXIT OPEN:0",
+      "units": "percent"
+    },
+    {
+      "label": "DOOR_2",
+      "datum": "EXIT OPEN:1",
+      "units": "percent"
+    }
+  ],
+  "LEDs": [
+    {
+      "LED": 0,
+      "trigger": "HDG = 1"
+    },
+    {
+      "LED": 1,
+      "trigger": "NAV = 1"
+    },
+    {
+      "LED": 2,
+      "trigger": "APR = 1 | GS_HOLD = 1"
+    },
+    {
+      "LED": 3,
+      "trigger": "REV = 1"
+    },
+    {
+      "LED": 4,
+      "trigger": "ALT = 1"
+    },
+    {
+      "LED": 5,
+      "trigger": "V_HOLD = 1"
+    },
+    {
+      "LED": 6,
+      "trigger": "FL_LEV = 1 | IAS_HOLD = 1"
+    },
+    {
+      "LED": 7,
+      "trigger": "AP_MASTER = 1"
+    },
+    {
+      "LED": 8,
+      "trigger": "GEAR_L = 1"
+    },
+    {
+      "LED": 9,
+      "trigger": "GEAR_L > 0 & GEAR_L < 1"
+    },
+    {
+      "LED": 10,
+      "trigger": "GEAR_C = 1"
+    },
+    {
+      "LED": 11,
+      "trigger": "GEAR_C > 0 & GEAR_C < 1"
+    },
+    {
+      "LED": 12,
+      "trigger": "GEAR_R = 1"
+    },
+    {
+      "LED": 13,
+      "trigger": "GEAR_R > 0 & GEAR_R < 1"
+    },
+    {
+      "LED": 14,
+      "trigger": "ENG_FIRE = 1 | ENG_OIL_PS < 4177 | STALL = 1"
+    },
+    {
+      "LED": 15,
+      "trigger": "ENG_FIRE = 1"
+    },
+    {
+      "LED": 16,
+      "trigger": "ENG_OIL_PS < 4177"
+    },
+    {
+      "LED": 17,
+      "trigger": "FUEL_TOT < 5"
+    },
+    {
+      "LED": 18,
+      "trigger": "PITOT_HEAT = 1"
+    },
+    {
+      "LED": 19,
+      "trigger": "ENG_START = 1"
+    },
+    {
+      "LED": 20,
+      "trigger": "BATT = 1 & ALTERNATOR = 0"
+    },
+    {
+      "LED": 21,
+      "trigger": "FUEL_TOT < 5 | ALTERNATOR = 0"
+    },
+    {
+      "LED": 22,
+      "trigger": "SUCTION < 3.5 & SUCTION > 0.1"
+    },
+    {
+      "LED": 23,
+      "trigger": "STALL = 1"
+    },
+    {
+      "LED": 24,
+      "trigger": "FUEL_PUMP = 1"
+    },
+    {
+      "LED": 25,
+      "trigger": "PARK_BREAK = 1"
+    },
+    {
+      "LED": 26,
+      "trigger": "VOLTS < 13 & VOLTS > 1"
+    },
+    {
+      "LED": 27,
+      "trigger": "CANOPY > 0 | DOOR_1 > 0 | DOOR_2 > 0"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+/*
+============================
+BRAVO LIGHT MAP
+============================
+
+LED : BRAVO LABEL        : FUNCTION
+----+--------------------+------------------------------------------------
+0   : HDG                : autopilot heading lock
+1   : NAV                : autopilot nav1 lock
+2   : APR                : autopilot approach hold
+3   : REV                : autopilot backcourse hold
+4   : ALT                : autopilot altitude lock
+5   : VS                 : autopilot vertical hold
+6   : IAS                : autopilot flight level change
+7   : AUTO PILOT         : autopilot master
+  
+8   : GEAR L (green)     : gear left position = 100 %
+9   : GEAR L (red)       : gear left position > 0 % and gear left position
+    :                    :   < 100 %
+10  : GEAR C (green)     : gear center position = 100 %
+11  : GEAR C (red)       : gear center position > 0 % and gear center position
+    :                    :   < 100 %
+12  : GEAR R (green)     : gear right position = 100 %
+13  : GEAR R (red)       : gear right position > 0 % and gear right position
+    :                    :   < 100 %
+14  : MASTER WARNING     : not assigned (stays dark)
+15  : ENGINE FIRE        : eng on fire
+  
+16  : LOW OIL PRESSURE   : general eng oil pressure < 2000 psf
+17  : LOW FUEL PRESSURE  : general eng fuel pressure < 1.0 psi
+18  : ANTI ICE           : pitot heat off
+19  : STARTER ENGAGED    : general eng starter
+20  : APU                : not assigned (stays dark)
+21  : MASTER CAUTION     : not assigned (stays dark)
+22  : VACUUM             : suction pressure < 3.0 inhg
+23  : LOW HYD PRESSURE   : not assigned (stays dark)
+  
+24  : AUX FUEL PUMP      : not assigned (stays dark)
+25  : PARKING BRAKE      : brake parking position
+26  : LOW VOLTS          : not assigned (stays dark)
+27  : DOOR               : canopy open > 0 %
+----+--------------------+------------------------------------------------
+*/
+
+{
+  "description": "BRAVO standard configuration",
+  "version": "1.0",
+  "author": "Honeycomb aeronautical",
+  "simVars": [
+    {
+      "label": "AMPS",
+      "datum": "ELECTRICAL TOTAL LOAD AMPS",
+      "units": "Amperes"
+    },
+    {
+      "label": "HDG",
+      "datum": "AUTOPILOT HEADING LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "NAV",
+      "datum": "AUTOPILOT NAV1 LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "APR",
+      "datum": "AUTOPILOT APPROACH HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "REV",
+      "datum": "AUTOPILOT BACKCOURSE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "ALT",
+      "datum": "AUTOPILOT ALTITUDE LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "V_HOLD",
+      "datum": "AUTOPILOT VERTICAL HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "FL_LEV",
+      "datum": "AUTOPILOT FLIGHT LEVEL CHANGE",
+      "units": "bool"
+    },
+    {
+      "label": "AP_MASTER",
+      "datum": "AUTOPILOT MASTER",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_L",
+      "datum": "GEAR LEFT POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "GEAR_C",
+      "datum": "GEAR CENTER POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "GEAR_R",
+      "datum": "GEAR RIGHT POSITION",
+      "units": "percent over 100"
+    },
+    {
+      "label": "ENG_FIRE",
+      "datum": "ENG ON FIRE",
+      "units": "bool"
+    },
+    {
+      "label": "ENG_OIL_PS",
+      "datum": "GENERAL ENG OIL PRESSURE",
+      "units": "psf"
+    },
+    {
+      "label": "ENG_FUEL_PS",
+      "datum": "GENERAL ENG FUEL PRESSURE",
+      "units": "psi"
+    },
+    {
+      "label": "PITOT_HEAT",
+      "datum": "PITOT HEAT",
+      "units": "bool"
+    },
+    {
+      "label": "ENG_START",
+      "datum": "GENERAL ENG STARTER",
+      "units": "bool"
+    },
+    {
+      "label": "SUCTION",
+      "datum": "SUCTION PRESSURE",
+      "units": "inhg"
+    },
+    {
+      "label": "PARK_BREAK",
+      "datum": "BRAKE PARKING POSITION",
+      "units": "bool"
+    },
+    {
+      "label": "CANOPY",
+      "datum": "CANOPY OPEN",
+      "units": "percent"
+    }
+  ],
+  "LEDs": [
+    {
+      "LED": 0,
+      "trigger": "HDG = 1"
+    },
+    {
+      "LED": 1,
+      "trigger": "NAV = 1"
+    },
+    {
+      "LED": 2,
+      "trigger": "APR = 1"
+    },
+    {
+      "LED": 3,
+      "trigger": "REV = 1"
+    },
+    {
+      "LED": 4,
+      "trigger": "ALT = 1"
+    },
+    {
+      "LED": 5,
+      "trigger": "V_HOLD = 1"
+    },
+    {
+      "LED": 6,
+      "trigger": "FL_LEV = 1"
+    },
+    {
+      "LED": 7,
+      "trigger": "AP_MASTER = 1"
+    },
+    {
+      "LED": 8,
+      "trigger": "GEAR_L = 1"
+    },
+    {
+      "LED": 9,
+      "trigger": "GEAR_L > 0 & GEAR_L < 1"
+    },
+    {
+      "LED": 10,
+      "trigger": "GEAR_C = 1"
+    },
+    {
+      "LED": 11,
+      "trigger": "GEAR_C > 0 & GEAR_C < 1"
+    },
+    {
+      "LED": 12,
+      "trigger": "GEAR_R = 1"
+    },
+    {
+      "LED": 13,
+      "trigger": "GEAR_R > 0 & GEAR_R < 1"
+    },
+    {
+      "LED": 15,
+      "trigger": "ENG_FIRE = 1"
+    },
+    {
+      "LED": 16,
+      "trigger": "ENG_OIL_PS < 2000"
+    },
+    {
+      "LED": 17,
+      "trigger": "ENG_FUEL_PS < 1.0"
+    },
+    {
+      "LED": 18,
+      "trigger": "PITOT_HEAT = 0"
+    },
+    {
+      "LED": 19,
+      "trigger": "ENG_START = 1"
+    },
+    {
+      "LED": 22,
+      "trigger": "SUCTION < 3.0"
+    },
+    {
+      "LED": 25,
+      "trigger": "PARK_BREAK = 1"
+    },
+    {
+      "LED": 27,
+      "trigger": "CANOPY > 0"
+    }
+  ]
+}

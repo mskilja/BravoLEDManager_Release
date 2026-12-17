@@ -1,0 +1,289 @@
+/*
+==============================================================================
+ BRAVO LIGHT MAP  -  HELICOPTERS (MSFS 2020)
+==============================================================================
+
+ APPLIES TO (MSFS 2020 default aircraft, 40th Anniversary update)
+   Airbus H135, Bell 407
+
+ WHY A SEPARATE FILE
+   - No gear LEDs (skids): LEDs 8-13 stay dark.
+   - Rotor brake, governor, rotor RPM and chip detector are used.
+   - Fire covers both engines (H135 is a twin). Oil pressure and fuel
+     pump watch engine 1 only, so the file also works on the single-
+     engine Bell 407 (engine 2 would read 0 and keep LEDs lit).
+   - Rotor SimVars: if they don't respond, remove ":1" from the datum.
+
+LED : BRAVO LABEL        : FUNCTION IN THIS GROUP
+----+--------------------+------------------------------------------------
+0   : HDG                : autopilot heading lock
+1   : NAV                : autopilot nav1 lock
+2   : APR                : autopilot approach hold or autopilot glideslope
+    :                    :   hold
+3   : REV                : autopilot backcourse hold
+4   : ALT                : autopilot altitude lock
+5   : VS                 : autopilot vertical hold
+6   : IAS                : autopilot flight level change or autopilot airspeed
+    :                    :   hold
+7   : AUTO PILOT         : autopilot master
+8   : GEAR L (green)     : not assigned (stays dark)
+9   : GEAR L (red)       : not assigned (stays dark)
+10  : GEAR C (green)     : not assigned (stays dark)
+11  : GEAR C (red)       : not assigned (stays dark)
+12  : GEAR R (green)     : not assigned (stays dark)
+13  : GEAR R (red)       : not assigned (stays dark)
+14  : MASTER WARNING     : eng on fire:1 or eng on fire:2 or general eng oil
+    :                    :   pressure:1 < 3600 psf or rotor chip detected
+15  : ENGINE FIRE        : eng on fire:1 or eng on fire:2
+16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 3600 psf
+17  : LOW FUEL PRESSURE  : fuel total quantity < 15 gallons
+18  : ANTI ICE           : pitot heat
+19  : STARTER ENGAGED    : general eng starter:1 or general eng starter:2
+20  : APU                : rotor gov active:1 off and general eng combustion:1
+21  : MASTER CAUTION     : fuel total quantity < 15 gallons or electrical main
+    :                    :   bus voltage < 24.5 volts
+22  : VACUUM             : rotor rpm pct:1 < 95 % and general eng combustion:1
+23  : LOW HYD PRESSURE   : rotor chip detected
+24  : AUX FUEL PUMP      : general eng fuel pump on:1
+25  : PARKING BRAKE      : rotor brake active
+26  : LOW VOLTS          : electrical main bus voltage < 24.5 volts and
+    :                    :   electrical main bus voltage > 1 volts
+27  : DOOR               : exit open:0 > 0 % or exit open:1 > 0 %
+----+--------------------+------------------------------------------------
+
+ GENERAL NOTES
+   - Thresholds marked (POH) are starting points: check the aircraft's POH.
+   - Cold and dark (engines off), warning/caution LEDs are lit. That is
+     expected; they go out after engine start.
+   - Add-on aircraft may not update every SimVar. Test each LED in the sim.
+   - Triggers never mix "&" and "|" in one line (precedence not confirmed).
+==============================================================================
+*/
+
+{
+  "description": "BRAVO configuration - helicopters",
+  "version": "2.0",
+  "author": "Honeycomb aeronautical (modified per aircraft group)",
+  "simVars": [
+    {
+      "label": "HDG",
+      "datum": "AUTOPILOT HEADING LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "NAV",
+      "datum": "AUTOPILOT NAV1 LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "APR",
+      "datum": "AUTOPILOT APPROACH HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "GS_HOLD",
+      "datum": "AUTOPILOT GLIDESLOPE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "REV",
+      "datum": "AUTOPILOT BACKCOURSE HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "ALT",
+      "datum": "AUTOPILOT ALTITUDE LOCK",
+      "units": "bool"
+    },
+    {
+      "label": "V_HOLD",
+      "datum": "AUTOPILOT VERTICAL HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "FL_LEV",
+      "datum": "AUTOPILOT FLIGHT LEVEL CHANGE",
+      "units": "bool"
+    },
+    {
+      "label": "IAS_HOLD",
+      "datum": "AUTOPILOT AIRSPEED HOLD",
+      "units": "bool"
+    },
+    {
+      "label": "AP_MASTER",
+      "datum": "AUTOPILOT MASTER",
+      "units": "bool"
+    },
+    {
+      "label": "ENG1_FIRE",
+      "datum": "ENG ON FIRE:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG2_FIRE",
+      "datum": "ENG ON FIRE:2",
+      "units": "bool"
+    },
+    {
+      "label": "ENG_OIL_PS",
+      "datum": "GENERAL ENG OIL PRESSURE:1",
+      "units": "psf"
+    },
+    {
+      "label": "ENG_COMB",
+      "datum": "GENERAL ENG COMBUSTION:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG1_START",
+      "datum": "GENERAL ENG STARTER:1",
+      "units": "bool"
+    },
+    {
+      "label": "ENG2_START",
+      "datum": "GENERAL ENG STARTER:2",
+      "units": "bool"
+    },
+    {
+      "label": "FUEL_TOT",
+      "datum": "FUEL TOTAL QUANTITY",
+      "units": "gallons"
+    },
+    {
+      "label": "FUEL_PUMP",
+      "datum": "GENERAL ENG FUEL PUMP ON:1",
+      "units": "bool"
+    },
+    {
+      "label": "PITOT_HEAT",
+      "datum": "PITOT HEAT",
+      "units": "bool"
+    },
+    {
+      "label": "VOLTS",
+      "datum": "ELECTRICAL MAIN BUS VOLTAGE",
+      "units": "volts"
+    },
+    {
+      "label": "ROTOR_BRAKE",
+      "datum": "ROTOR BRAKE ACTIVE",
+      "units": "bool"
+    },
+    {
+      "label": "ROTOR_GOV",
+      "datum": "ROTOR GOV ACTIVE:1",
+      "units": "bool"
+    },
+    {
+      "label": "ROTOR_RPM",
+      "datum": "ROTOR RPM PCT:1",
+      "units": "percent"
+    },
+    {
+      "label": "ROTOR_CHIP",
+      "datum": "ROTOR CHIP DETECTED",
+      "units": "bool"
+    },
+    {
+      "label": "DOOR_1",
+      "datum": "EXIT OPEN:0",
+      "units": "percent"
+    },
+    {
+      "label": "DOOR_2",
+      "datum": "EXIT OPEN:1",
+      "units": "percent"
+    }
+  ],
+  "LEDs": [
+    {
+      "LED": 0,
+      "trigger": "HDG = 1"
+    },
+    {
+      "LED": 1,
+      "trigger": "NAV = 1"
+    },
+    {
+      "LED": 2,
+      "trigger": "APR = 1 | GS_HOLD = 1"
+    },
+    {
+      "LED": 3,
+      "trigger": "REV = 1"
+    },
+    {
+      "LED": 4,
+      "trigger": "ALT = 1"
+    },
+    {
+      "LED": 5,
+      "trigger": "V_HOLD = 1"
+    },
+    {
+      "LED": 6,
+      "trigger": "FL_LEV = 1 | IAS_HOLD = 1"
+    },
+    {
+      "LED": 7,
+      "trigger": "AP_MASTER = 1"
+    },
+    {
+      "LED": 14,
+      "trigger": "ENG1_FIRE = 1 | ENG2_FIRE = 1 | ENG_OIL_PS < 3600 | ROTOR_CHIP = 1"
+    },
+    {
+      "LED": 15,
+      "trigger": "ENG1_FIRE = 1 | ENG2_FIRE = 1"
+    },
+    {
+      "LED": 16,
+      "trigger": "ENG_OIL_PS < 3600"
+    },
+    {
+      "LED": 17,
+      "trigger": "FUEL_TOT < 15"
+    },
+    {
+      "LED": 18,
+      "trigger": "PITOT_HEAT = 1"
+    },
+    {
+      "LED": 19,
+      "trigger": "ENG1_START = 1 | ENG2_START = 1"
+    },
+    {
+      "LED": 20,
+      "trigger": "ROTOR_GOV = 0 & ENG_COMB = 1"
+    },
+    {
+      "LED": 21,
+      "trigger": "FUEL_TOT < 15 | VOLTS < 24.5"
+    },
+    {
+      "LED": 22,
+      "trigger": "ROTOR_RPM < 95 & ENG_COMB = 1"
+    },
+    {
+      "LED": 23,
+      "trigger": "ROTOR_CHIP = 1"
+    },
+    {
+      "LED": 24,
+      "trigger": "FUEL_PUMP = 1"
+    },
+    {
+      "LED": 25,
+      "trigger": "ROTOR_BRAKE = 1"
+    },
+    {
+      "LED": 26,
+      "trigger": "VOLTS < 24.5 & VOLTS > 1"
+    },
+    {
+      "LED": 27,
+      "trigger": "DOOR_1 > 0 | DOOR_2 > 0"
+    }
+  ]
+}
