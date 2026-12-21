@@ -30,7 +30,7 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 - **L:vars:** watch the local variables of add-on aircraft and use them for the LEDs.
 - **Update from inside the tool:** Settings → **Check for updates**.
 - **Live variables:** add, rename and delete labels, and build an LED trigger straight from a live value.
-- **Separate SimConnect files** for MSFS 2020 and MSFS 2024.
+- **MSFS 2024:** the tool now uses the simulator's own SimConnect version. MSFS 2020 keeps its own.
 
 ---
 
@@ -83,6 +83,7 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 
 ### MSFS 2020 and 2024
 - Picks the running simulator automatically, or you can choose one.
+- Uses the SimConnect version that belongs to each simulator (2020 or 2024).
 - Keeps a separate BravoLED folder and auto-start entry for each simulator.
 
 ### Headless / tray mode
@@ -135,7 +136,7 @@ The tool checks only when you click the button. Your settings are kept. New conf
 ---
 
 ## ⚠️ Known limitations
-- **MSFS 2024 support is basic.** Detection, the BravoLED folder, auto-start and the SDK SimVar pages work. The shipped configs were made for MSFS 2020 aircraft, so aircraft that exist only in 2024 use `Default.json` until you pair them or create a config for them.
+- **Aircraft that exist only in MSFS 2024** have no ready-made config yet. The shipped configs were made for the MSFS 2020 aircraft, so these use `Default.json` until you pair them with a config or create one.
 - **L:vars are new.** The shipped configs use standard SimVars, so for complex add-on aircraft you may have to add the right L:vars to a config yourself. An L:var that the aircraft does not have reads 0. The built-in LED driver is recommended for configs with L:vars.
 - **Flap detents are new** and have not been tested with the Honeycomb Flap Kit itself yet. Some add-on aircraft may need a different output variable, which you can set on the tab.
 - **Trim Adjust:** Axis mode is experimental. Input event mode has been tested on Asobo aircraft only.
