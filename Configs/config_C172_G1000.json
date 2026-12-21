@@ -1,20 +1,5 @@
 /*
-==============================================================================
- BRAVO LIGHT MAP  -  CESSNA 172 / 152 FAMILY (MSFS 2020)
-==============================================================================
-
- APPLIES TO (MSFS 2020 default aircraft)
-   Cessna 172 Skyhawk G1000, Cessna 172 Skyhawk (classic gauges)
-
- WHY THIS GROUP
-   - Single Lycoming engine, fixed gear, 28 V system, engine-driven vacuum.
-   - Left/right wing tanks (LOW FUEL per tank, as G1000 LOW FUEL L/R).
-   - Light-sport/aerobatic types (DA40, Cub, Icon, Extra...) and
-     retractables use their own files (see config_*.json).
-   - C152 / C152 Aerobat: config_C152.json / config_C152_Aerobat.json.
-   - LOW VOLTS reads main bus 3 at < 25.5 V, as the aircraft's panel.
-
-LED : BRAVO LABEL        : C172 FUNCTION
+LED : BRAVO LABEL        : FUNCTION
 ----+--------------------+------------------------------------------------
 0   : HDG                : autopilot heading lock
 1   : NAV                : autopilot nav1 lock
@@ -25,49 +10,45 @@ LED : BRAVO LABEL        : C172 FUNCTION
 6   : IAS                : autopilot flight level change
 7   : AUTO PILOT         : autopilot master
 
-8   : GEAR L (green)     : gear left position = 100 %
-9   : GEAR L (red)       : gear left position > 0 % and gear left position
-    :                    :   < 100 %
-10  : GEAR C (green)     : gear center position = 100 %
-11  : GEAR C (red)       : gear center position > 0 % and gear center position
-    :                    :   < 100 %
-12  : GEAR R (green)     : gear right position = 100 %
-13  : GEAR R (red)       : gear right position > 0 % and gear right position
-    :                    :   < 100 %
-14  : MASTER WARNING     : eng on fire:1 or general eng oil pressure:1
-    :                    :   < 2880 psf or electrical main bus voltage:3
-    :                    :   < 25.5 volts
-15  : ENGINE FIRE        : eng on fire:1
+8   : GEAR L (green)     : gear is on ground:0
+9   : GEAR L (red)       : (gear left position > 0 % and gear left position
+    :                    :   < 100 %) or gear warning:0 = 1
+10  : GEAR C (green)     : gear is on ground:1
+11  : GEAR C (red)       : (gear center position > 0 % and gear center
+    :                    :   position < 100 %) or gear warning:1 = 1
+12  : GEAR R (green)     : gear is on ground:2
+13  : GEAR R (red)       : (gear right position > 0 % and gear right position
+    :                    :   < 100 %) or gear warning:2 = 1
 
+14  : MASTER WARNING     : eng on fire:1 or general eng oil pressure:1
+    :                    :   < 2880 psf or electrical battery voltage:1
+    :                    :   < 24 volts
+15  : ENGINE FIRE        : eng on fire:1
 16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 2880 psf
-17  : LOW FUEL PRESSURE  : fuel left quantity < 5 gallons or fuel right
+17  : LOW FUEL PRESSURE  : fuel right quantity < 5 gallons or fuel left
     :                    :   quantity < 5 gallons
 18  : ANTI ICE           : pitot heat
 19  : STARTER ENGAGED    : general eng starter:1
 20  : APU                : electrical master battery and general eng master
     :                    :   alternator:1 off
+
 21  : MASTER CAUTION     : fuel left quantity < 5 gallons or fuel right
-    :                    :   quantity < 5 gallons or suction pressure
-    :                    :   < 3.5 inhg
+    :                    :   quantity < 5 gallons or stall warning
 22  : VACUUM             : suction pressure < 3.5 inhg
 23  : LOW HYD PRESSURE   : stall warning
 24  : AUX FUEL PUMP      : general eng fuel pump on:1
 25  : PARKING BRAKE      : brake parking position
-26  : LOW VOLTS          : electrical main bus voltage:3 < 25.5 volts
+26  : LOW VOLTS          : electrical battery voltage:1 < 24 volts
 27  : DOOR               : canopy open > 0 % or exit open:0 > 0 % or exit
     :                    :   open:1 > 0 %
 ----+--------------------+------------------------------------------------
-
- Thresholds follow the C172S G1000 annunciations; verify against your POH.
- With the engine off (cold and dark) LEDs 14, 16, 21, 22 and 26 are on.
- That is expected and they go out after engine start.
-==============================================================================
 */
 
 {
   "description": "BRAVO configuration - Cessna 172 G1000",
   "version": "2.1",
   "author": "LittleMickey - MS1207 (modified for C172 G1000)",
+  "trim": {"mode": "Position", "axisStep": 20, "invert": false, "averageClicks": true, "presets": [{"name": "Slowest", "multiplier": 2}, {"name": "Slow", "belowMs": 800, "multiplier": 4}, {"name": "Medium", "belowMs": 600, "multiplier": 8}, {"name": "Fast", "belowMs": 400, "multiplier": 16}, {"name": "Fastest", "belowMs": 200, "multiplier": 20}]},
   "simVars": [
     {
       "label": "HDG",
@@ -110,17 +91,17 @@ LED : BRAVO LABEL        : C172 FUNCTION
       "units": "bool"
     },
     {
-      "label": "GEAR_L",
+      "label": "GEAR_LEFT_POSITION",
       "datum": "GEAR LEFT POSITION",
       "units": "percent over 100"
     },
     {
-      "label": "GEAR_C",
+      "label": "GEAR_CENTER_POSITION",
       "datum": "GEAR CENTER POSITION",
       "units": "percent over 100"
     },
     {
-      "label": "GEAR_R",
+      "label": "GEAR_RIGHT_POSITION",
       "datum": "GEAR RIGHT POSITION",
       "units": "percent over 100"
     },
@@ -170,11 +151,6 @@ LED : BRAVO LABEL        : C172 FUNCTION
       "units": "bool"
     },
     {
-      "label": "VOLTS",
-      "datum": "ELECTRICAL MAIN BUS VOLTAGE:3",
-      "units": "volts"
-    },
-    {
       "label": "SUCTION",
       "datum": "SUCTION PRESSURE",
       "units": "inhg"
@@ -203,6 +179,41 @@ LED : BRAVO LABEL        : C172 FUNCTION
       "label": "DOOR_2",
       "datum": "EXIT OPEN:1",
       "units": "percent"
+    },
+    {
+      "label": "VOLTS",
+      "datum": "ELECTRICAL BATTERY VOLTAGE:1",
+      "units": "volts"
+    },
+    {
+      "label": "GEAR_WARNING_0",
+      "datum": "GEAR WARNING:0",
+      "units": "number"
+    },
+    {
+      "label": "GEAR_WARNING_1",
+      "datum": "GEAR WARNING:1",
+      "units": "number"
+    },
+    {
+      "label": "GEAR_WARNING_2",
+      "datum": "GEAR WARNING:2",
+      "units": "number"
+    },
+    {
+      "label": "GEAR_IS_ON_GROUND_0",
+      "datum": "GEAR IS ON GROUND:0",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_IS_ON_GROUND_1",
+      "datum": "GEAR IS ON GROUND:1",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_IS_ON_GROUND_2",
+      "datum": "GEAR IS ON GROUND:2",
+      "units": "bool"
     }
   ],
   "LEDs": [
@@ -240,31 +251,31 @@ LED : BRAVO LABEL        : C172 FUNCTION
     },
     {
       "LED": 8,
-      "trigger": "GEAR_L = 1"
+      "trigger": "GEAR_IS_ON_GROUND_0 = 1"
     },
     {
       "LED": 9,
-      "trigger": "GEAR_L > 0 & GEAR_L < 1"
+      "trigger": "(GEAR_LEFT_POSITION > 0 & GEAR_LEFT_POSITION < 1) | GEAR_WARNING_0 = 1"
     },
     {
       "LED": 10,
-      "trigger": "GEAR_C = 1"
+      "trigger": "GEAR_IS_ON_GROUND_1 = 1"
     },
     {
       "LED": 11,
-      "trigger": "GEAR_C > 0 & GEAR_C < 1"
+      "trigger": "(GEAR_CENTER_POSITION > 0 & GEAR_CENTER_POSITION < 1) | GEAR_WARNING_1 = 1"
     },
     {
       "LED": 12,
-      "trigger": "GEAR_R = 1"
+      "trigger": "GEAR_IS_ON_GROUND_2 = 1"
     },
     {
       "LED": 13,
-      "trigger": "GEAR_R > 0 & GEAR_R < 1"
+      "trigger": "(GEAR_RIGHT_POSITION > 0 & GEAR_RIGHT_POSITION < 1) | GEAR_WARNING_2 = 1"
     },
     {
       "LED": 14,
-      "trigger": "ENG_FIRE = 1 | ENG_OIL_PS < 2880 | VOLTS < 25.5"
+      "trigger": "ENG_FIRE = 1 | ENG_OIL_PS < 2880 | VOLTS < 24"
     },
     {
       "LED": 15,
@@ -276,7 +287,7 @@ LED : BRAVO LABEL        : C172 FUNCTION
     },
     {
       "LED": 17,
-      "trigger": "FUEL_L < 5 | FUEL_R < 5"
+      "trigger": "FUEL_R < 5 | FUEL_L < 5"
     },
     {
       "LED": 18,
@@ -292,7 +303,7 @@ LED : BRAVO LABEL        : C172 FUNCTION
     },
     {
       "LED": 21,
-      "trigger": "FUEL_L < 5 | FUEL_R < 5 | SUCTION < 3.5"
+      "trigger": "FUEL_L < 5 | FUEL_R < 5 | STALL = 1"
     },
     {
       "LED": 22,
@@ -312,7 +323,7 @@ LED : BRAVO LABEL        : C172 FUNCTION
     },
     {
       "LED": 26,
-      "trigger": "VOLTS < 25.5"
+      "trigger": "VOLTS < 24"
     },
     {
       "LED": 27,
