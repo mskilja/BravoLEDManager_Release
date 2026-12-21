@@ -22,19 +22,16 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
 6   : IAS                : autopilot flight level change or autopilot airspeed
     :                    :   hold
 7   : AUTO PILOT         : autopilot master
-8   : GEAR L (green)     : gear left position = 100 %
-9   : GEAR L (red)       : gear left position > 0 % and gear left position
-    :                    :   < 100 %
-10  : GEAR C (green)     : gear center position = 100 %
-11  : GEAR C (red)       : gear center position > 0 % and gear center position
-    :                    :   < 100 %
-12  : GEAR R (green)     : gear right position = 100 %
-13  : GEAR R (red)       : gear right position > 0 % and gear right position
-    :                    :   < 100 %
+8   : GEAR L (green)     : gear is on ground:1
+9   : GEAR L (red)       : gear warning:1 = 1 or brake parking position
+10  : GEAR C (green)     : gear is on ground:0
+11  : GEAR C (red)       : gear warning:0 = 1 or brake parking position
+12  : GEAR R (green)     : gear is on ground:2
+13  : GEAR R (red)       : gear warning:2 = 1 or brake parking position
 14  : MASTER WARNING     : eng on fire:1 or general eng oil pressure:1
-    :                    :   < 6600 psf or stall warning
+    :                    :   < 6000 psf or stall warning
 15  : ENGINE FIRE        : eng on fire:1
-16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 6600 psf
+16  : LOW OIL PRESSURE   : eng oil pressure:1 < 6000 psf
 17  : LOW FUEL PRESSURE  : fuel left quantity < 2 gallons or fuel right
     :                    :   quantity < 2 gallons
 18  : ANTI ICE           : pitot heat
@@ -67,6 +64,7 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
   "description": "BRAVO configuration - Cessna 152",
   "version": "2.0",
   "author": "LittleMickey (modified per aircraft)",
+  "trim": {"mode": "Position", "axisStep": 10, "invert": false, "averageClicks": true, "presets": [{"name": "Slow", "multiplier": 2}, {"name": "Solwer", "belowMs": 800, "multiplier": 4}, {"name": "Medium", "belowMs": 600, "multiplier": 8}, {"name": "Fast", "belowMs": 400, "multiplier": 16}, {"name": "Faster", "belowMs": 200, "multiplier": 32}]},
   "simVars": [
     {
       "label": "HDG",
@@ -212,6 +210,46 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
       "label": "DOOR_2",
       "datum": "EXIT OPEN:1",
       "units": "percent"
+    },
+    {
+      "label": "GENERAL_ENG_OIL_PRESSURE",
+      "datum": "GENERAL ENG OIL PRESSURE",
+      "units": "psf"
+    },
+    {
+      "label": "ENG1_OIL_PS",
+      "datum": "ENG OIL PRESSURE:1",
+      "units": "psf"
+    },
+    {
+      "label": "GEAR_IS_ON_GROUND_1",
+      "datum": "GEAR IS ON GROUND:1",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_IS_ON_GROUND_0",
+      "datum": "GEAR IS ON GROUND:0",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_WARNING_2",
+      "datum": "GEAR WARNING:2",
+      "units": "number"
+    },
+    {
+      "label": "GEAR_IS_ON_GROUND_2",
+      "datum": "GEAR IS ON GROUND:2",
+      "units": "bool"
+    },
+    {
+      "label": "GEAR_WARNING_1",
+      "datum": "GEAR WARNING:1",
+      "units": "number"
+    },
+    {
+      "label": "GEAR_WARNING_0",
+      "datum": "GEAR WARNING:0",
+      "units": "number"
     }
   ],
   "LEDs": [
@@ -249,31 +287,31 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
     },
     {
       "LED": 8,
-      "trigger": "GEAR_L = 1"
+      "trigger": "GEAR_IS_ON_GROUND_1 = 1"
     },
     {
       "LED": 9,
-      "trigger": "GEAR_L > 0 & GEAR_L < 1"
+      "trigger": "GEAR_WARNING_1 = 1 | PARK_BREAK = 1"
     },
     {
       "LED": 10,
-      "trigger": "GEAR_C = 1"
+      "trigger": "GEAR_IS_ON_GROUND_0 = 1"
     },
     {
       "LED": 11,
-      "trigger": "GEAR_C > 0 & GEAR_C < 1"
+      "trigger": "GEAR_WARNING_0 = 1 | PARK_BREAK = 1"
     },
     {
       "LED": 12,
-      "trigger": "GEAR_R = 1"
+      "trigger": "GEAR_IS_ON_GROUND_2 = 1"
     },
     {
       "LED": 13,
-      "trigger": "GEAR_R > 0 & GEAR_R < 1"
+      "trigger": "GEAR_WARNING_2 = 1 | PARK_BREAK = 1"
     },
     {
       "LED": 14,
-      "trigger": "ENG_FIRE = 1 | ENG_OIL_PS < 6600 | STALL = 1"
+      "trigger": "ENG_FIRE = 1 | ENG_OIL_PS < 6000| STALL = 1"
     },
     {
       "LED": 15,
@@ -281,7 +319,7 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
     },
     {
       "LED": 16,
-      "trigger": "ENG_OIL_PS < 6600"
+      "trigger": "ENG1_OIL_PS < 6000"
     },
     {
       "LED": 17,
