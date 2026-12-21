@@ -61,13 +61,14 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 - Learn mode for the wheel buttons, an input monitor and an optional click log.
 ![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Trim_Adjust_Tab.png)
 
-### Flap detents (new)
+### Flap detents (new) - *If you have hardware detents*
 - Turns a Bravo lever (normally lever 6) into a flap handle: each detent sets one flap position of the aircraft.
 - Plates with **5, 7 or 9 detents**, a custom number of detents, or no plate (smooth axis).
 - **Learn all** guides you through the detents one by one.
 - Reads the aircraft's number of flap positions, and tells you when the plate has fewer detents than the aircraft needs.
 - The mapping and the variables can be saved **per aircraft config**.
 - Remove the lever's flap binding in the MSFS Controls first, so that two controls don't move the flaps. The tab reminds you.
+![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Flap_Detents_Tab.png)
 
 ### L:vars (new)
 - Built-in list of L:vars for popular aircraft, including the FlyByWire A32NX, Fenix A320, PMDG 737 and Aerosoft CRJ.
