@@ -25,7 +25,19 @@ The tool reads the aircraft you load through SimConnect and applies the matching
 
 Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbus lights. You don't have to edit config.json by hand any more.
 
-## 🆕 New in 0.9.8
+## 🆕 New in 0.9.9
+- **Blinking LEDs:** let an LED blink, with different speeds for different conditions.
+- **Test on Bravo:** see an LED or its blinking on your device straight from the Configurator, without starting MSFS.
+- **Event monitor:** use a switch in the cockpit and see which event or variable reacts.
+- **`K:` events for LEDs:** light an LED when the simulator reports an event, for example `K:BRAKES`.
+- **More powerful triggers:** `AND`, `OR`, `NOT`, `IF ... THEN ... ELSE` and simple maths.
+- **Faster response:** the built-in LED driver checks the aircraft more often. The timing can be changed in `settings.json`.
+- **Easier to read tables:** columns adjust to their content on the Blinking, Live variables and Theme Configurator tables.
+- **Cessna configs:** a new config for the C172 on skis and floats, and improved gear lights for the C152 and C172.
+- **Check for updates** now also finds small updates, such as 0.9.9.1.
+- Several bug fixes.
+
+### Added in 0.9.8
 - **Flap detents:** use a Bravo lever as a flap handle with detents. Made for the Honeycomb Flap Kit.
 - **L:vars:** watch the local variables of add-on aircraft and use them for the LEDs.
 - **Update from inside the tool:** Settings → **Check for updates**.
@@ -40,15 +52,18 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 - Detects the loaded aircraft and applies the matching config within seconds.
 - **Smart matching**, in this order: exact aircraft pairs, then your own "title contains" rules, then the APPLIES TO list in each config, then `Default.json` as a safe fallback.
 - **Test resolve** shows why an aircraft title got a particular config.
-- **23 ready-made aircraft configs** for the MSFS 2020 default fleet, plus `Default.json`. They cover aircraft from the C152, C172, Icon A5, Pitts, Extra 330, XCub and Savage Cub, through the DA40, Bonanza, TBM 930, Caravan and King Air, up to the Baron/DA62, CJ4, Longitude, 787, 747, A320neo and the H135 / Bell 407.
+- **24 ready-made aircraft configs** for the MSFS 2020 default fleet, plus `Default.json`. They cover aircraft from the C152, C172 (also on skis and floats), Icon A5, Pitts, Extra 330, XCub and Savage Cub, through the DA40, Bonanza, TBM 930, Caravan and King Air, up to the Baron/DA62, CJ4, Longitude, 787, 747, A320neo and the H135 / Bell 407.
 ![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Config_Files_Tab.png)
 
 ### Two LED modes
 - **BravoLED mode:** the tool swaps BravoLED's `config.json` and restarts `BravoLED.exe`.
-- **Built-in LED driver:** talks to the Bravo directly over USB HID, so BravoLED.exe is not needed.
+- **Built-in LED driver:** talks to the Bravo directly over USB HID, so BravoLED.exe is not needed. Blinking, `K:` events and the extended triggers work only in this mode.
 
 ### Configurator
 - Edit any config visually. Click an LED, build its trigger from a searchable, grouped SimVar list and watch live values with an LED ON/OFF preview.
+- **Blinking tab:** set the on and off time of an LED, and add rules such as "blink fast when the oil pressure is very low". The first matching rule wins.
+- **Test on Bravo:** shows the selected LED, or all LEDs, on the device with their blink times. MSFS is not needed and nothing is saved.
+- **Triggers** can use `AND`, `OR`, `NOT`, `IF ... THEN ... ELSE`, `+ - * /`, `MIN`, `MAX` and `ABS`, as well as the classic signs.
 - Checks every trigger before saving. Every save creates a timestamped backup.
 - The LED table in the config header is rebuilt from the triggers, so the description always matches the real setup.
 ![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Configurator_Tab.png)
@@ -61,7 +76,7 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 - Learn mode for the wheel buttons, an input monitor and an optional click log.
 ![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Trim_Adjust_Tab.png)
 
-### Flap detents (new) - *If you have hardware detents*
+### Flap detents - *If you have hardware detents*
 - Turns a Bravo lever (normally lever 6) into a flap handle: each detent sets one flap position of the aircraft.
 - Plates with **5, 7 or 9 detents**, a custom number of detents, or no plate (smooth axis).
 - **Learn all** guides you through the detents one by one.
@@ -70,13 +85,14 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 - Remove the lever's flap binding in the MSFS Controls first, so that two controls don't move the flaps. The tab reminds you.
 ![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Flap_Detents_Tab.png)
 
-### L:vars (new)
+### L:vars
 - Built-in list of L:vars for popular aircraft, including the FlyByWire A32NX, Fenix A320, PMDG 737 and Aerosoft CRJ.
 - **Get L:vars from aircraft** lists the L:vars of the loaded aircraft. It needs the small L:var bridge, which you install into the Community folder with one click on the Settings tab. Restart MSFS afterwards.
 
 ### Diagnostics and tools
 - **Live variables:** watch grouped SimVars in real time, with filters and a "show changes only" option. It helps you find the right variable for a new aircraft. Right-click a variable to give it a label or to use it in an LED trigger.
 ![Screenshot](https://github.com/mskilja/BravoLEDManager_Release/blob/main/img/Live_Vars_Tab.png)
+- **Event monitor:** press **Start**, use a switch in the cockpit, and its event appears at the top of the list. It shows `K:` events, the aircraft's own cockpit controls (`B:`) and, if you turn them on, `L:` variables. **Ignore noise** hides everything that changes by itself. Right-click a `K:` event to use it for an LED.
 - **Rebuild SimVar list from web:** reads the official MSFS 2020 / 2024 SDK pages.
 - **Input events window:** lists an aircraft's input events with live values.
 - **LED test:** light any LED by hand to check the hardware.
@@ -95,6 +111,15 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 ### Look and feel
 - **Themes:** System, Light Modern, Dark and Cockpit are built in. The Theme Configurator lets you make your own colours, fonts, tab styles and background images.
 - Text size from 100 % to 150 %.
+
+### Performance settings
+The defaults suit most computers, so you normally don't need to change anything. To fine-tune the tool, close it and edit the `Performance` section in `Settings\settings.json`. The default values are listed above the section, and values outside the allowed range are corrected at the next start.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `LedFrameSkip` | 1 | Simulator frames skipped between two LED checks (0 = every frame, fastest) |
+| `InputPollMs` | 15 | How often the trim wheel and the flap lever are processed (ms) |
+| `LiveRefreshMs` | 250 | How often the Live variables table is redrawn (ms) |
 
 ### Safe by design
 - Automatic backups of `config.json`, `exe.xml` and every saved config.
@@ -137,8 +162,15 @@ The tool checks only when you click the button. Your settings are kept. New conf
 ---
 
 ## ⚠️ Known limitations
-- **Aircraft that exist only in MSFS 2024** have no ready-made config yet. The shipped configs were made for the MSFS 2020 aircraft, so these use `Default.json` until you pair them with a config or create one.
+- **Aircraft that exist only in MSFS 2024** have no ready-made config yet. The shipped configs were made for the MSFS 2020 aircraft, so these use `Default.json` until you pair them with a config or create one. You can also add the aircraft's name to the **APPLIES TO** list at the top of a suitable config file. Separate names with commas. The tool then chooses that config automatically the next time you load the aircraft.
+Example:
+  ```
+  APPLIES TO
+    Cessna 172 Skis, C172SP G1000 Passengers Floats, Your New Aircraft Name or Series
+  ```
 - **L:vars are new.** The shipped configs use standard SimVars, so for complex add-on aircraft you may have to add the right L:vars to a config yourself. An L:var that the aircraft does not have reads 0. The built-in LED driver is recommended for configs with L:vars.
+- **Blinking LEDs, `K:` events and extended triggers** need the built-in LED driver. They do not work with BravoLED.exe.
+- **`H:` events** cannot be shown in the Event monitor, because MSFS does not report them to other programs.
 - **Flap detents are new** and have not been tested with the Honeycomb Flap Kit itself yet. Some add-on aircraft may need a different output variable, which you can set on the tab.
 - **Trim Adjust:** Axis mode is experimental. Input event mode has been tested on Asobo aircraft only.
 - Button bindings stay in the MSFS Controls settings. This tool manages the LEDs, the trim wheel and, if you turn it on, one flap lever.
