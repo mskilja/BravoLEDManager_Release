@@ -1,4 +1,12 @@
 /*
+==============================================================================
+ BRAVO LIGHT MAP  -  CESSNA 172 / 152 FAMILY (MSFS 2020/24)
+==============================================================================
+
+ APPLIES TO (MSFS 2020/24 default aircraft)
+   Cessna 172 Skyhawk G1000, Cessna 172 Skyhawk (classic gauges),
+   C172SP G1000 Series
+
 LED : BRAVO LABEL        : FUNCTION
 ----+--------------------+------------------------------------------------
 0   : HDG                : autopilot heading lock
@@ -10,19 +18,29 @@ LED : BRAVO LABEL        : FUNCTION
 6   : IAS                : autopilot flight level change
 7   : AUTO PILOT         : autopilot master
 
-8   : GEAR L (green)     : gear is on ground:0
-9   : GEAR L (red)       : (gear left position > 0 % and gear left position
-    :                    :   < 100 %) or gear warning:0 = 1
-10  : GEAR C (green)     : gear is on ground:1
-11  : GEAR C (red)       : (gear center position > 0 % and gear center
-    :                    :   position < 100 %) or gear warning:1 = 1
-12  : GEAR R (green)     : gear is on ground:2
-13  : GEAR R (red)       : (gear right position > 0 % and gear right position
-    :                    :   < 100 %) or gear warning:2 = 1
+8   : GEAR L (green)     : gear is on ground:1 and gear warning:1 != 1 and
+    :                    :   brake parking position off and brake left
+    :                    :   position <= 5 % and no event brakes (for 500 ms)
+9   : GEAR L (red)       : gear warning:1 = 1 or brake parking position or
+    :                    :   brake left position > 5 % or event brakes (for
+    :                    :   500 ms)
+10  : GEAR C (green)     : gear is on ground:0 and gear warning:0 != 1 and
+    :                    :   brake parking position off and brake left
+    :                    :   position <= 5 % and brake right position <= 5 %
+    :                    :   and no event brakes (for 500 ms)
+11  : GEAR C (red)       : gear warning:0 = 1 or brake parking position or
+    :                    :   brake left position > 5 % or brake right position
+    :                    :   > 5 % or event brakes (for 500 ms)
+12  : GEAR R (green)     : gear is on ground:2 and gear warning:2 != 1 and
+    :                    :   brake parking position off and brake right
+    :                    :   position <= 5 % and no event brakes (for 500 ms)
+13  : GEAR R (red)       : gear warning:2 = 1 or brake parking position or
+    :                    :   brake right position > 5 % or event brakes (for
+    :                    :   500 ms)
 
 14  : MASTER WARNING     : eng on fire:1 or general eng oil pressure:1
     :                    :   < 2880 psf or electrical battery voltage:1
-    :                    :   < 24 volts
+    :                    :   < 24 volts (blinks)
 15  : ENGINE FIRE        : eng on fire:1
 16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 2880 psf
 17  : LOW FUEL PRESSURE  : fuel right quantity < 5 gallons or fuel left
@@ -33,7 +51,7 @@ LED : BRAVO LABEL        : FUNCTION
     :                    :   alternator:1 off
 
 21  : MASTER CAUTION     : fuel left quantity < 5 gallons or fuel right
-    :                    :   quantity < 5 gallons or stall warning
+    :                    :   quantity < 5 gallons or stall warning (blinks)
 22  : VACUUM             : suction pressure < 3.5 inhg
 23  : LOW HYD PRESSURE   : stall warning
 24  : AUX FUEL PUMP      : general eng fuel pump on:1
@@ -214,6 +232,21 @@ LED : BRAVO LABEL        : FUNCTION
       "label": "GEAR_IS_ON_GROUND_2",
       "datum": "GEAR IS ON GROUND:2",
       "units": "bool"
+    },
+    {
+      "label": "BRAKE_L",
+      "datum": "BRAKE LEFT POSITION",
+      "units": "percent"
+    },
+    {
+      "label": "BRAKE_R",
+      "datum": "BRAKE RIGHT POSITION",
+      "units": "percent"
+    },
+    {
+      "label": "K_BRAKES",
+      "datum": "K:BRAKES",
+      "units": "pulse 500"
     }
   ],
   "LEDs": [
@@ -251,27 +284,27 @@ LED : BRAVO LABEL        : FUNCTION
     },
     {
       "LED": 8,
-      "trigger": "GEAR_IS_ON_GROUND_0 = 1"
+      "trigger": "GEAR_IS_ON_GROUND_1 = 1 & GEAR_WARNING_1 <> 1 & PARK_BREAK = 0 & BRAKE_L <= 5 & K_BRAKES = 0"
     },
     {
       "LED": 9,
-      "trigger": "(GEAR_LEFT_POSITION > 0 & GEAR_LEFT_POSITION < 1) | GEAR_WARNING_0 = 1"
+      "trigger": "GEAR_WARNING_1 = 1 | PARK_BREAK = 1 | BRAKE_L > 5 | K_BRAKES = 1"
     },
     {
       "LED": 10,
-      "trigger": "GEAR_IS_ON_GROUND_1 = 1"
+      "trigger": "GEAR_IS_ON_GROUND_0 = 1 & GEAR_WARNING_0 <> 1 & PARK_BREAK = 0 & BRAKE_L <= 5 & BRAKE_R <= 5 & K_BRAKES = 0"
     },
     {
       "LED": 11,
-      "trigger": "(GEAR_CENTER_POSITION > 0 & GEAR_CENTER_POSITION < 1) | GEAR_WARNING_1 = 1"
+      "trigger": "GEAR_WARNING_0 = 1 | PARK_BREAK = 1 | BRAKE_L > 5 | BRAKE_R > 5 | K_BRAKES = 1"
     },
     {
       "LED": 12,
-      "trigger": "GEAR_IS_ON_GROUND_2 = 1"
+      "trigger": "GEAR_IS_ON_GROUND_2 = 1 & GEAR_WARNING_2 <> 1 & PARK_BREAK = 0 & BRAKE_R <= 5 & K_BRAKES = 0"
     },
     {
       "LED": 13,
-      "trigger": "(GEAR_RIGHT_POSITION > 0 & GEAR_RIGHT_POSITION < 1) | GEAR_WARNING_2 = 1"
+      "trigger": "GEAR_WARNING_2 = 1 | PARK_BREAK = 1 | BRAKE_R > 5 | K_BRAKES = 1"
     },
     {
       "LED": 14,
@@ -329,5 +362,9 @@ LED : BRAVO LABEL        : FUNCTION
       "LED": 27,
       "trigger": "CANOPY > 0 | DOOR_1 > 0 | DOOR_2 > 0"
     }
+  ],
+  "blink": [
+    {"LED": 14, "onMs": 750, "offMs": 750},
+    {"LED": 21, "onMs": 750, "offMs": 750}
   ]
 }
