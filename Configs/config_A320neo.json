@@ -20,50 +20,29 @@
 
 LED : BRAVO LABEL        : FUNCTION ON THE A320NEO
 ----+--------------------+------------------------------------------------
-0   : HDG                : autopilot heading lock
-1   : NAV                : autopilot nav1 lock
-2   : APR                : autopilot approach hold or autopilot glideslope
-    :                    :   hold
-3   : REV                : autopilot backcourse hold
-4   : ALT                : autopilot altitude lock
-5   : VS                 : autopilot vertical hold
-6   : IAS                : autopilot flight level change or autopilot airspeed
-    :                    :   hold or autopilot mach hold
-7   : AUTO PILOT         : autopilot master
-8   : GEAR L (green)     : gear left position = 100 %
-9   : GEAR L (red)       : gear left position > 0 % and gear left position
-    :                    :   < 100 %
-10  : GEAR C (green)     : gear center position = 100 %
-11  : GEAR C (red)       : gear center position > 0 % and gear center position
-    :                    :   < 100 %
-12  : GEAR R (green)     : gear right position = 100 %
-13  : GEAR R (red)       : gear right position > 0 % and gear right position
-    :                    :   < 100 %
-14  : MASTER WARNING     : eng on fire:1 or eng on fire:2 or general eng oil
-    :                    :   pressure:1 < 2160 psf or general eng oil
-    :                    :   pressure:2 < 2160 psf
-15  : ENGINE FIRE        : eng on fire:1 or eng on fire:2
-16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 2160 psf or general
-    :                    :   eng oil pressure:2 < 2160 psf
-17  : LOW FUEL PRESSURE  : fuel left quantity < 200 gallons or fuel right
-    :                    :   quantity < 200 gallons
-18  : ANTI ICE           : general eng anti ice position:1 or general eng anti
-    :                    :   ice position:2 or structural deice switch
-19  : STARTER ENGAGED    : turb eng ignition switch ex1:1 = 2 or turb eng
-    :                    :   ignition switch ex1:2 = 2
-20  : APU                : apu pct rpm > 95 %
-21  : MASTER CAUTION     : fuel left quantity < 200 gallons or fuel right
-    :                    :   quantity < 200 gallons or hydraulic pressure:1
-    :                    :   < 1500 psi or electrical main bus voltage
-    :                    :   < 24.5 volts
-22  : VACUUM             : spoilers handle position > 5 %
-23  : LOW HYD PRESSURE   : hydraulic pressure:1 < 1500 psi or hydraulic
-    :                    :   pressure:2 < 1500 psi
-24  : AUX FUEL PUMP      : cabin seatbelts alert switch
-25  : PARKING BRAKE      : brake parking position
-26  : LOW VOLTS          : electrical main bus voltage < 24.5 volts and
-    :                    :   electrical main bus voltage > 1 volts
-27  : DOOR               : exit open:0 > 0 % or exit open:1 > 0 %
+0   : HDG                : HDG mode
+1   : NAV                : NAV mode
+2   : APR                : APPR / glideslope
+3   : REV                : back course (not used on A320, stays dark)
+4   : ALT                : ALT hold
+5   : VS                 : V/S mode
+6   : IAS                : speed / Mach hold / level change
+7   : AUTO PILOT         : AP engaged
+8-13: GEAR               : green = down & locked, red = in transit
+14  : MASTER WARNING     : fire or low oil pressure, engine 1 or 2
+15  : ENGINE FIRE        : fire, engine 1 or 2
+16  : LOW OIL PRESSURE   : oil < 15 psi, engine 1 or 2 (POH)
+17  : LOW FUEL PRESSURE  : LOW FUEL - left or right < 200 gal (ADJUST)
+18  : ANTI ICE           : engine 1 / engine 2 / wing anti-ice ON
+19  : STARTER ENGAGED    : ENG MODE selector at IGN/START (value 2) - TEST
+20  : APU                : APU running (> 95 % RPM)
+21  : MASTER CAUTION     : low fuel L/R / low hydraulics / low volts
+22  : VACUUM             : SPEEDBRAKE EXTENDED (handle > 5 %)
+23  : LOW HYD PRESSURE   : hydraulic system 1 or 2 < 1500 psi
+24  : AUX FUEL PUMP      : A/THR armed or active (lit most of the flight)
+25  : PARKING BRAKE      : parking brake set
+26  : LOW VOLTS          : main bus < 24.5 V (dark when battery off)
+27  : DOOR               : forward / second door open
 ----+--------------------+------------------------------------------------
 
  GENERAL NOTES
@@ -76,7 +55,7 @@ LED : BRAVO LABEL        : FUNCTION ON THE A320NEO
 {
   "description": "BRAVO configuration - Airbus A320neo (Asobo)",
   "version": "2.1",
-  "author": "Honeycomb aeronautical (modified per aircraft group)",
+  "author": "LittleMickey (modified per aircraft)",
   "simVars": [
     {
       "label": "HDG",
@@ -248,7 +227,7 @@ LED : BRAVO LABEL        : FUNCTION ON THE A320NEO
       "datum": "EXIT OPEN:1",
       "units": "percent"
     },
-    {
+	    {
       "label": "SEATBELTS",
       "datum": "CABIN SEATBELTS ALERT SWITCH",
       "units": "bool"

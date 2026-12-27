@@ -44,6 +44,7 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
   "description": "BRAVO configuration - Cessna 208B Grand Caravan EX",
   "version": "2.0",
   "author": "LittleMickey (modified per aircraft)",
+  "trim": {"mode": "Position", "axisStep": 10, "invert": false, "averageClicks": true, "presets": [{"name": "Slow", "multiplier": 2}, {"name": "Fast", "belowMs": 60, "multiplier": 6}]},
   "simVars": [
     {
       "label": "HDG",

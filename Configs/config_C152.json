@@ -22,12 +22,22 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
 6   : IAS                : autopilot flight level change or autopilot airspeed
     :                    :   hold
 7   : AUTO PILOT         : autopilot master
-8   : GEAR L (green)     : gear is on ground:1
-9   : GEAR L (red)       : gear warning:1 = 1 or brake parking position
-10  : GEAR C (green)     : gear is on ground:0
-11  : GEAR C (red)       : gear warning:0 = 1 or brake parking position
-12  : GEAR R (green)     : gear is on ground:2
-13  : GEAR R (red)       : gear warning:2 = 1 or brake parking position
+8   : GEAR L (green)     : gear is on ground:1 and gear warning:1 != 1 and
+    :                    :   brake parking position off and brake left
+    :                    :   position <= 5 %
+9   : GEAR L (red)       : gear warning:1 = 1 or brake parking position or
+    :                    :   brake left position > 5 %
+10  : GEAR C (green)     : gear is on ground:0 and gear warning:0 != 1 and
+    :                    :   brake parking position off and brake left
+    :                    :   position <= 5 % and brake right position <= 5 %
+11  : GEAR C (red)       : gear warning:0 = 1 or brake parking position or
+    :                    :   brake left position > 5 % or brake right position
+    :                    :   > 5 %
+12  : GEAR R (green)     : gear is on ground:2 and gear warning:2 != 1 and
+    :                    :   brake parking position off and brake right
+    :                    :   position <= 5 %
+13  : GEAR R (red)       : gear warning:2 = 1 or brake parking position or
+    :                    :   brake right position > 5 %
 14  : MASTER WARNING     : eng on fire:1 or general eng oil pressure:1
     :                    :   < 6000 psf or stall warning
 15  : ENGINE FIRE        : eng on fire:1
@@ -250,6 +260,16 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
       "label": "GEAR_WARNING_0",
       "datum": "GEAR WARNING:0",
       "units": "number"
+    },
+    {
+      "label": "BRAKE_L",
+      "datum": "BRAKE LEFT POSITION",
+      "units": "percent"
+    },
+    {
+      "label": "BRAKE_R",
+      "datum": "BRAKE RIGHT POSITION",
+      "units": "percent"
     }
   ],
   "LEDs": [
@@ -287,27 +307,27 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
     },
     {
       "LED": 8,
-      "trigger": "GEAR_IS_ON_GROUND_1 = 1"
+      "trigger": "GEAR_IS_ON_GROUND_1 = 1 & GEAR_WARNING_1 <> 1 & PARK_BREAK = 0 & BRAKE_L <= 5"
     },
     {
       "LED": 9,
-      "trigger": "GEAR_WARNING_1 = 1 | PARK_BREAK = 1"
+      "trigger": "GEAR_WARNING_1 = 1 | PARK_BREAK = 1 | BRAKE_L > 5"
     },
     {
       "LED": 10,
-      "trigger": "GEAR_IS_ON_GROUND_0 = 1"
+      "trigger": "GEAR_IS_ON_GROUND_0 = 1 & GEAR_WARNING_0 <> 1 & PARK_BREAK = 0 & BRAKE_L <= 5 & BRAKE_R <= 5"
     },
     {
       "LED": 11,
-      "trigger": "GEAR_WARNING_0 = 1 | PARK_BREAK = 1"
+      "trigger": "GEAR_WARNING_0 = 1 | PARK_BREAK = 1 | BRAKE_L > 5 | BRAKE_R > 5"
     },
     {
       "LED": 12,
-      "trigger": "GEAR_IS_ON_GROUND_2 = 1"
+      "trigger": "GEAR_IS_ON_GROUND_2 = 1 & GEAR_WARNING_2 <> 1 & PARK_BREAK = 0 & BRAKE_R <= 5"
     },
     {
       "LED": 13,
-      "trigger": "GEAR_WARNING_2 = 1 | PARK_BREAK = 1"
+      "trigger": "GEAR_WARNING_2 = 1 | PARK_BREAK = 1 | BRAKE_R > 5"
     },
     {
       "LED": 14,

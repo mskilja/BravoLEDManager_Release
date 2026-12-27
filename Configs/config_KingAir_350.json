@@ -13,22 +13,50 @@
 
 LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
 ----+--------------------+------------------------------------------------
-0-7 : AUTOPILOT          : AP modes (APR also on glideslope, IAS = FLC/speed)
-8-13: GEAR               : green = down & locked, red = in transit
-14  : MASTER WARNING     : fire or low oil pressure, engine 1 or 2
-15  : ENGINE FIRE        : fire, engine 1 or 2
-16  : LOW OIL PRESSURE   : eng oil pressure < 105 psi, engine 1 or 2
-17  : LOW FUEL PRESSURE  : fuel pressure < 10 psi, engine 1 or 2
-18  : ANTI ICE           : pitot heat ON
-19  : STARTER ENGAGED    : starter, engine 1 or 2
-20  : APU                : GENERATOR OFF, engine 1 or 2
-21  : MASTER CAUTION     : low fuel pressure / low volts
-22  : VACUUM             : suction < 3.5 inHg
-23  : LOW HYD PRESSURE   : STALL WARNING
-24  : AUX FUEL PUMP      : boost pump ON, engine 1 or 2
-25  : PARKING BRAKE      : parking brake set
-26  : LOW VOLTS          : main bus < 24.5 V (dark when battery off)
-27  : DOOR               : door open
+0   : HDG                : autopilot heading lock
+1   : NAV                : autopilot nav1 lock
+2   : APR                : autopilot approach hold or autopilot glideslope
+    :                    :   hold
+3   : REV                : autopilot backcourse hold
+4   : ALT                : autopilot altitude lock
+5   : VS                 : autopilot vertical hold
+6   : IAS                : autopilot flight level change or autopilot airspeed
+    :                    :   hold
+7   : AUTO PILOT         : autopilot master
+8   : GEAR L (green)     : gear left position > 99 %
+9   : GEAR L (red)       : gear left position > 0 % and gear left position
+    :                    :   < 99 %
+10  : GEAR C (green)     : gear center position > 99 %
+11  : GEAR C (red)       : gear center position > 0 % and gear center position
+    :                    :   < 99 %
+12  : GEAR R (green)     : gear right position > 99 %
+13  : GEAR R (red)       : gear right position > 0 % and gear right position
+    :                    :   < 99 %
+14  : MASTER WARNING     : eng on fire:1 or eng on fire:2 or eng oil
+    :                    :   pressure:1 < 15120 psf or eng oil pressure:2
+    :                    :   < 15120 psf
+15  : ENGINE FIRE        : eng on fire:1 or eng on fire:2
+16  : LOW OIL PRESSURE   : eng oil pressure:1 < 15120 psf or eng oil
+    :                    :   pressure:2 < 15120 psf
+17  : LOW FUEL PRESSURE  : general eng fuel pressure:1 < 10 psi or general eng
+    :                    :   fuel pressure:2 < 10 psi
+18  : ANTI ICE           : pitot heat
+19  : STARTER ENGAGED    : general eng starter:1 or general eng starter:2
+20  : APU                : general eng master alternator:1 off or general eng
+    :                    :   master alternator:2 off
+21  : MASTER CAUTION     : general eng fuel pressure:1 < 10 psi or general eng
+    :                    :   fuel pressure:2 < 10 psi or electrical main bus
+    :                    :   voltage < 24.5 volts
+22  : VACUUM             : suction pressure < 3.5 inhg and suction pressure
+    :                    :   > 0.1 inhg
+23  : LOW HYD PRESSURE   : stall warning
+24  : AUX FUEL PUMP      : general eng fuel pump on:1 or general eng fuel pump
+    :                    :   on:2
+25  : PARKING BRAKE      : brake parking position
+26  : LOW VOLTS          : electrical main bus voltage < 24.5 volts and
+    :                    :   electrical main bus voltage > 1 volts
+27  : DOOR               : canopy open > 0 % or exit open:0 > 0 % or exit
+    :                    :   open:1 > 0 %
 ----+--------------------+------------------------------------------------
 
  GENERAL NOTES
@@ -246,27 +274,27 @@ LED : BRAVO LABEL        : FUNCTION ON THIS AIRCRAFT
     },
     {
       "LED": 8,
-      "trigger": "GEAR_L = 1"
+      "trigger": "GEAR_L > 0.99"
     },
     {
       "LED": 9,
-      "trigger": "GEAR_L > 0 & GEAR_L < 1"
+      "trigger": "GEAR_L > 0 & GEAR_L < 0.99"
     },
     {
       "LED": 10,
-      "trigger": "GEAR_C = 1"
+      "trigger": "GEAR_C > 0.99"
     },
     {
       "LED": 11,
-      "trigger": "GEAR_C > 0 & GEAR_C < 1"
+      "trigger": "GEAR_C > 0 & GEAR_C < 0.99"
     },
     {
       "LED": 12,
-      "trigger": "GEAR_R = 1"
+      "trigger": "GEAR_R > 0.99"
     },
     {
       "LED": 13,
-      "trigger": "GEAR_R > 0 & GEAR_R < 1"
+      "trigger": "GEAR_R > 0 & GEAR_R < 0.99"
     },
     {
       "LED": 14,

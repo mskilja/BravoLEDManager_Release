@@ -65,7 +65,7 @@ LED : BRAVO LABEL        : FUNCTION
 {
   "description": "BRAVO configuration - Cessna 172 G1000",
   "version": "2.1",
-  "author": "LittleMickey - MS1207 (modified for C172 G1000)",
+  "author": "LittleMickey (modified per aircraft)",
   "trim": {"mode": "Position", "axisStep": 20, "invert": false, "averageClicks": true, "presets": [{"name": "Slowest", "multiplier": 2}, {"name": "Slow", "belowMs": 800, "multiplier": 4}, {"name": "Medium", "belowMs": 600, "multiplier": 8}, {"name": "Fast", "belowMs": 400, "multiplier": 16}, {"name": "Fastest", "belowMs": 200, "multiplier": 20}]},
   "simVars": [
     {

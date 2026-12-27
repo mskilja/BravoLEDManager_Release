@@ -3,49 +3,48 @@
 BRAVO LIGHT MAP
 ============================
 
-LED : BRAVO LABEL        : FUNCTION
-----+--------------------+------------------------------------------------
-0   : HDG                : autopilot heading lock
-1   : NAV                : autopilot nav1 lock
-2   : APR                : autopilot approach hold
-3   : REV                : autopilot backcourse hold
-4   : ALT                : autopilot altitude lock
-5   : VS                 : autopilot vertical hold
-6   : IAS                : autopilot flight level change
-7   : AUTO PILOT         : autopilot master
+LED : LABEL           
+----+-----------------------
+0   : HDG                   
+1   : NAV                   
+2   : APR                   
+3   : REV                   
+4   : ALT                   
+5   : VS                    
+6   : IAS                   
+7   : AUTO PILOT  
   
-8   : GEAR L (green)     : gear left position = 100 %
-9   : GEAR L (red)       : gear left position > 0 % and gear left position
-    :                    :   < 100 %
-10  : GEAR C (green)     : gear center position = 100 %
-11  : GEAR C (red)       : gear center position > 0 % and gear center position
-    :                    :   < 100 %
-12  : GEAR R (green)     : gear right position = 100 %
-13  : GEAR R (red)       : gear right position > 0 % and gear right position
-    :                    :   < 100 %
-14  : MASTER WARNING     : not assigned (stays dark)
-15  : ENGINE FIRE        : eng on fire
+8   : GEAR L (green)        
+9   : GEAR L (red)          
+10  : GEAR C (green)        
+11  : GEAR C (red)          
+12  : GEAR R (green)        
+13  : GEAR R (red)          
+14  : MASTER WARNING           NOT ASSIGNED     
+15  : ENGINE FIRE       
   
-16  : LOW OIL PRESSURE   : general eng oil pressure < 2000 psf
-17  : LOW FUEL PRESSURE  : general eng fuel pressure < 1.0 psi
-18  : ANTI ICE           : pitot heat off
-19  : STARTER ENGAGED    : general eng starter
-20  : APU                : not assigned (stays dark)
-21  : MASTER CAUTION     : not assigned (stays dark)
-22  : VACUUM             : suction pressure < 3.0 inhg
-23  : LOW HYD PRESSURE   : not assigned (stays dark)
+16  : LOW OIL PRESSURE      
+17  : LOW FUEL PRESSURE     
+18  : ANTI ICE              
+19  : STARTER ENGAGED       
+20  : APU                      NOT ASSIGNED
+21  : MASTER CAUTION           NOT ASSIGNED
+22  : VACUUM                
+23  : LOW HYD PRESSURE         NOT ASSIGNED
   
-24  : AUX FUEL PUMP      : not assigned (stays dark)
-25  : PARKING BRAKE      : brake parking position
-26  : LOW VOLTS          : not assigned (stays dark)
-27  : DOOR               : canopy open > 0 %
-----+--------------------+------------------------------------------------
+24  : AUX FUEL PUMP            NOT ASSIGNED
+25  : PARKING BREAK            
+26  : LOW VOLTS                NOT ASSIGNED
+27  : DOOR                  
+----+-----------------------
+
 */
 
 {
   "description": "BRAVO standard configuration",
   "version": "1.0",
-  "author": "Honeycomb aeronautical",
+  "author": "LittleMickey (modified per aircraft)",
+
   "simVars": [
     {
       "label": "AMPS",
@@ -148,6 +147,7 @@ LED : BRAVO LABEL        : FUNCTION
       "units": "percent"
     }
   ],
+
   "LEDs": [
     {
       "LED": 0,

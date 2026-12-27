@@ -16,39 +16,23 @@
 
 LED : BRAVO LABEL        : FUNCTION IN THIS GROUP
 ----+--------------------+------------------------------------------------
-0   : HDG                : autopilot heading lock
-1   : NAV                : autopilot nav1 lock
-2   : APR                : autopilot approach hold or autopilot glideslope
-    :                    :   hold
-3   : REV                : autopilot backcourse hold
-4   : ALT                : autopilot altitude lock
-5   : VS                 : autopilot vertical hold
-6   : IAS                : autopilot flight level change or autopilot airspeed
-    :                    :   hold
-7   : AUTO PILOT         : autopilot master
-8   : GEAR L (green)     : not assigned (stays dark)
-9   : GEAR L (red)       : not assigned (stays dark)
-10  : GEAR C (green)     : not assigned (stays dark)
-11  : GEAR C (red)       : not assigned (stays dark)
-12  : GEAR R (green)     : not assigned (stays dark)
-13  : GEAR R (red)       : not assigned (stays dark)
-14  : MASTER WARNING     : eng on fire:1 or eng on fire:2 or general eng oil
-    :                    :   pressure:1 < 3600 psf or rotor chip detected
-15  : ENGINE FIRE        : eng on fire:1 or eng on fire:2
-16  : LOW OIL PRESSURE   : general eng oil pressure:1 < 3600 psf
-17  : LOW FUEL PRESSURE  : fuel total quantity < 15 gallons
-18  : ANTI ICE           : pitot heat
-19  : STARTER ENGAGED    : general eng starter:1 or general eng starter:2
-20  : APU                : rotor gov active:1 off and general eng combustion:1
-21  : MASTER CAUTION     : fuel total quantity < 15 gallons or electrical main
-    :                    :   bus voltage < 24.5 volts
-22  : VACUUM             : rotor rpm pct:1 < 95 % and general eng combustion:1
-23  : LOW HYD PRESSURE   : rotor chip detected
-24  : AUX FUEL PUMP      : general eng fuel pump on:1
-25  : PARKING BRAKE      : rotor brake active
-26  : LOW VOLTS          : electrical main bus voltage < 24.5 volts and
-    :                    :   electrical main bus voltage > 1 volts
-27  : DOOR               : exit open:0 > 0 % or exit open:1 > 0 %
+0-7 : AUTOPILOT          : AP / AFCS modes (where SimVars are used)
+8-13: GEAR               : not used (skids)
+14  : MASTER WARNING     : fire / low oil pressure / rotor chip
+15  : ENGINE FIRE        : fire, engine 1 or 2
+16  : LOW OIL PRESSURE   : engine 1 oil < 25 psi (POH)
+17  : LOW FUEL PRESSURE  : LOW FUEL - total fuel < 15 gal (POH)
+18  : ANTI ICE           : pitot heat ON
+19  : STARTER ENGAGED    : starter, engine 1 or 2
+20  : APU                : GOVERNOR OFF while engine running
+21  : MASTER CAUTION     : low fuel / low volts
+22  : VACUUM             : LOW ROTOR RPM < 95 % with engine running
+    :                    :   (also lit during start-up and ground idle)
+23  : LOW HYD PRESSURE   : ROTOR CHIP detected
+24  : AUX FUEL PUMP      : fuel pump ON
+25  : PARKING BRAKE      : ROTOR BRAKE engaged
+26  : LOW VOLTS          : main bus < 24.5 V (dark when battery off)
+27  : DOOR               : door open
 ----+--------------------+------------------------------------------------
 
  GENERAL NOTES
@@ -63,7 +47,7 @@ LED : BRAVO LABEL        : FUNCTION IN THIS GROUP
 {
   "description": "BRAVO configuration - helicopters",
   "version": "2.0",
-  "author": "Honeycomb aeronautical (modified per aircraft group)",
+  "author": "LittleMickey (modified per aircraft)",
   "simVars": [
     {
       "label": "HDG",
