@@ -25,11 +25,14 @@ The tool reads the aircraft you load through SimConnect and applies the matching
  
 Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbus lights. You don't have to edit config.json by hand any more.
  
-## 🆕 New in 0.9.9.2
+## 🆕 New in 0.9.9.4
+- **Clearer SimConnect errors:** when the tool cannot connect to MSFS because SimConnect could not be loaded, the status bar, the log and **Diagnostics** now show the reason, instead of only "SimConnect not available".
+
+### Added in 0.9.9.2
 - **Built-in help:** press **F1** for help on the control that has the focus, or **Shift+F1** for the control under the mouse pointer. The **Help (F1)** button in the status bar opens the page of the current tab. The help opens in its own window, works offline and has a search box.
 - **Automatic update check:** the tool checks for a new version every 14 days. You can change the interval or turn the check off on the **Settings** tab.
 - **Renaming a label** in the Configurator's "SimVars of this config" grid now also renames it in the LED triggers and blinking rules.
- 
+
 ### Added in 0.9.9.0
 - **Blinking LEDs:** let an LED blink, with different speeds for different conditions.
 - **Test on Bravo:** see an LED or its blinking on your device straight from the Configurator, without starting MSFS.
@@ -39,7 +42,7 @@ Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbu
 - **Faster response:** the built-in LED driver checks the aircraft more often. The timing can be changed in `settings.json`.
 - **Easier to read tables:** columns adjust to their content on the Blinking, Live variables and Theme Configurator tables.
 - **New config** for the Cessna on skis and floats.
- 
+
 ### Added in 0.9.8
 - **Flap detents:** use a Bravo lever as a flap handle with detents. Made for the Honeycomb Flap Kit.
 - **L:vars:** watch the local variables of add-on aircraft and use them for the LEDs.
