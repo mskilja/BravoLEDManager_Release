@@ -21,14 +21,15 @@ Out of the box, each click of the Bravo's trim wheel moves the trim by one tiny 
 The result is a trim wheel that goes from usable to real.
  
 ### 💡 The right lights for every aircraft
-The tool reads the aircraft you load through SimConnect and applies the matching LED configuration. The Bravo's autopilot, landing gear and annunciator lights then show what *that* aircraft is actually doing.
+The tool reads the aircraft you load through SimConnect and applies the matching LED configuration. The Bravo's autopilot, landing gear, and annunciator lights then show what *that* aircraft is actually doing.
  
-Load a Cessna and you get Cessna lights. Switch to the A320neo and you get Airbus lights. You don't have to edit config.json by hand any more.
+Load a Cessna, and you get Cessna lights. Switch to the A320neo, and you get Airbus lights. You don't have to edit config.json by hand any more.
  
-## 🆕 New in 0.9.9.4
-- **Clearer SimConnect errors:** when the tool cannot connect to MSFS because SimConnect could not be loaded, the status bar, the log and **Diagnostics** now show the reason, instead of only "SimConnect not available".
+## 🆕 New in 0.9.9.5
+- Suppressed the warning window when using 2020 DLLs instead of 2024.
 
-### Added in 0.9.9.2
+### Added in 0.9.9.2 - 0.9.9.4
+- **Clearer SimConnect errors:** when the tool cannot connect to MSFS because SimConnect could not be loaded, the status bar, the log and **Diagnostics** now show the reason, instead of only "SimConnect not available".
 - **Built-in help:** press **F1** for help on the control that has the focus, or **Shift+F1** for the control under the mouse pointer. The **Help (F1)** button in the status bar opens the page of the current tab. The help opens in its own window, works offline and has a search box.
 - **Automatic update check:** the tool checks for a new version every 14 days. You can change the interval or turn the check off on the **Settings** tab.
 - **Renaming a label** in the Configurator's "SimVars of this config" grid now also renames it in the LED triggers and blinking rules.
